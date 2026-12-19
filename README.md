@@ -1,6 +1,6 @@
 # 🛌 Remote Health Monitoring System – Smart Pillow
 
-> **A Mini-Project Report submitted in partial fulfillment of the requirements for the Degree of Bachelor of Engineering in Electronics and Communication Engineering.**
+> **A Mini-Project Report submitted in partial fulfillment of the requirements for the First Semester Degree of Bachelor of Engineering in Electronics and Communication Engineering.**
 
 **Institution:** CMR Institute of Technology, Bangalore  
 **University:** Visvesvaraya Technological University (VTU), Belgaum  

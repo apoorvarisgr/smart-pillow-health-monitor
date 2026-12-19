@@ -55,7 +55,6 @@ The system acquires heart rate, SpO₂, cranial pressure variations, and micro-c
 
 ## 📂 Project Structure
 ```text
-
 Remote-Health-Monitoring-Pillow/
 │
 ├── src/                # Source Code
@@ -73,10 +72,10 @@ Remote-Health-Monitoring-Pillow/
 
 ## 🚀 How It Works
 
-    Sensing: The MAX30102 reads pulse data, while the FSR detects head contact/pressure. Temperature is monitored via the thermal sensor.
-    Processing: The ESP32 processes raw data, calculates Heart Rate (BPM) and SpO₂ (%), and checks for pressure threshold changes.
-    Local Display: Real-time data is shown on the 0.96" OLED screen attached to the prototype.
-    Remote Monitoring: Data is sent via USB Serial to a computer. The browser dashboard connects via the Web Serial API, parses the JSON data, and visualizes trends in real-time.
+*   Sensing: The MAX30102 reads pulse data, while the FSR detects head contact/pressure. Temperature is monitored via the thermal sensor.
+*   Processing: The ESP32 processes raw data, calculates Heart Rate (BPM) and SpO₂ (%), and checks for pressure threshold changes.
+*   Local Display: Real-time data is shown on the 0.96" OLED screen attached to the prototype.
+*   Remote Monitoring: Data is sent via USB Serial to a computer. The browser dashboard connects via the Web Serial API, parses the JSON data, and visualizes trends in real-time.
 
 ## ⚙️ Installation & Usage
 Prerequisites

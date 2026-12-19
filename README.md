@@ -58,7 +58,7 @@ The system acquires heart rate, SpO₂, cranial pressure variations, and micro-c
 smart-pillow-health-monitor/
 │
 ├── src/                 # Source Code
-│   ├── dashboard.html   # Full Mini-Project Technical Report
+│   ├── dashboard.html   # Dashboard html page for browser view
 │   └── firmware.cpp     # ESP32 Embedded C++ Code
 │
 ├── docs/                # Documentation

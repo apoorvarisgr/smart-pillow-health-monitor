@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Pillow | Health Monitoring</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fffaf5;
+    color: #45485a;
+}
+
+header {
+    background: linear-gradient(120deg, #ffdfd8, #fff0c9, #dceeff);
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 0 0 28px 28px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #575b78;
+}
+
+header p {
+    margin-top: 8px;
+    color: #77758b;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.connection {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 3px 15px #e9dfd8;
+    margin-bottom: 22px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 19px;
+    margin: 7px 5px 0 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.connect {
+    background: #d8eaff;
+    color: #426d9b;
+}
+
+.demo {
+    background: #ffe5c9;
+    color: #a46b37;
+}
+
+.stop {
+    background: #ffe0e5;
+    color: #b45569;
+}
+
+.status {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #777;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.card {
+    padding: 23px;
+    border-radius: 20px;
+    min-height: 165px;
+    box-shadow: 0 3px 12px #e9dfd8;
+}
+
+.pink { background: #ffebee; }
+.yellow { background: #fff4d7; }
+.blue { background: #e7f2ff; }
+.green { background: #e9f5e9; }
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.value {
+    font-size: 37px;
+    font-weight: bold;
+}
+
+.unit {
+    font-size: 15px;
+    color: #777;
+}
+
+.note {
+    font-size: 12px;
+    margin-top: 9px;
+    color: #777;
+}
+
+.section {
+    background: white;
+    padding: 23px;
+    margin-top: 22px;
+    border-radius: 20px;
+    box-shadow: 0 3px 12px #e9dfd8;
+}
+
+.section h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #626581;
+}
+
+canvas {
+    width: 100%;
+    height: 230px;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.summary {
+    background: #fff3e6;
+    padding: 17px;
+    border-radius: 15px;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: #92909b;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    header h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☁️ Smart Pillow</h1>
+    <p>Smart Health & Sleep Monitoring System</p>
+    <p>Monitoring your rest, one reading at a time.</p>
+</header>
+
+<div class="container">
+
+    <div class="connection">
+        <h2>🔌 Device Connection</h2>
+        <p style="margin-top:8px">
+            Connect your ESP32 to view actual sensor readings.
+        </p>
+
+        <button class="connect" onclick="connectESP()">
+            Connect ESP32
+        </button>
+
+        <button class="demo" onclick="startDemo()">
+            Start Demo
+        </button>
+
+        <button class="stop" onclick="stopReading()">
+            Stop
+        </button>
+
+        <div class="status" id="status">
+            ● Not connected
+        </div>
+    </div>
+
+    <div class="cards">
+
+        <div class="card pink">
+            <h3>💗 Heart Rate</h3>
+            <div class="value">
+                <span id="heart">--</span>
+                <span class="unit">BPM</span>
+            </div>
+            <p class="note">MAX30102 Sensor</p>
+        </div>
+
+        <div class="card yellow">
+            <h3>💛 Blood Oxygen</h3>
+            <div class="value">
+                <span id="oxygen">--</span>
+                <span class="unit">%</span>
+            </div>
+            <p class="note">Estimated SpO₂ · MAX30102</p>
+        </div>
+
+        <div class="card blue">
+            <h3>💧 Pressure</h3>
+            <div class="value">
+                <span id="pressure">--</span>
+                <span class="unit">Units</span>
+            </div>
+            <p class="note">FSR Pressure Sensor</p>
+        </div>
+
+        <div class="card green">
+            <h3>🌿 Temperature</h3>
+            <div class="value">
+                <span id="temperature">--</span>
+                <span class="unit">°C</span>
+            </div>
+            <p class="note">Temperature Sensor</p>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>📊 Sleep Pressure Pattern</h2>
+        <p style="font-size:13px;color:#888">
+            Changes in pressure detected by the pillow over time.
+        </p>
+
+        <div class="legend">
+            <span>
+                <i class="dot" style="background:#75a9dc"></i>
+                Pressure reading
+            </span>
+            <span>
+                <i class="dot" style="background:#e88b9b"></i>
+                Pressure disruption
+            </span>
+        </div>
+
+        <canvas id="pressureChart"></canvas>
+
+        <div class="summary">
+            <b>Pressure Analysis</b>
+            <p id="analysis">
+                Waiting for sensor readings...
+            </p>
+            <p>
+                Detected pressure changes:
+                <b id="events">0</b>
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🌡️ Temperature Monitoring</h2>
+        <canvas id="tempChart"></canvas>
+    </div>
+
+    <div class="section">
+        <h2>📖 About the Project</h2>
+        <p style="line-height:1.8;font-size:14px">
+            The Smart Pillow is an IoT-based health monitoring
+            prototype designed to collect health-related readings
+            during rest.
+
+            <br><br>
+
+            The MAX30102 measures heart rate and estimates
+            blood oxygen saturation. The FSR sensor detects
+            pressure variations, while the temperature sensor
+            monitors surrounding temperature.
+
+            <br><br>
+
+            The ESP32 acts as the central controller and
+            processes the sensor data.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    Smart Pillow | Assistive Health Monitoring Project<br>
+    Educational prototype – not a medical diagnostic device.
+</footer>
+
+<script>
+
+let port;
+let reader;
+let demoTimer;
+let pressureData = [];
+let temperatureData = [];
+let pressureEvents = 0;
+let previousPressure = null;
+let eventCooldown = 0;
+
+const pressureCanvas = document.getElementById("pressureChart");
+const tempCanvas = document.getElementById("tempChart");
+
+function updateValues(data) {
+
+    if (Number.isFinite(Number(data.heartRate))) {
+        document.getElementById("heart").textContent = data.heartRate;
+    }
+
+    if (Number.isFinite(Number(data.spo2))) {
+        document.getElementById("oxygen").textContent = data.spo2;
+    }
+
+    if (Number.isFinite(Number(data.pressure))) {
+        let p = Number(data.pressure);
+        document.getElementById("pressure").textContent = p;
+
+        pressureData.push(p);
+        if (pressureData.length > 40) pressureData.shift();
+
+        detectPressureChange(p);
+        drawChart(pressureCanvas, pressureData, "#75a9dc");
+    }
+
+    if (Number.isFinite(Number(data.temperature))) {
+        let t = Number(data.temperature);
+        document.getElementById("temperature").textContent = t;
+
+        temperatureData.push(t);
+        if (temperatureData.length > 40) temperatureData.shift();
+
+        drawChart(tempCanvas, temperatureData, "#70b68b");
+    }
+}
+
+function detectPressureChange(p) {
+
+    if (previousPressure !== null) {
+
+        let difference = Math.abs(p - previousPressure);
+
+        // Demo threshold; calibrate for the actual FSR setup.
+        if (difference > 100 && eventCooldown === 0) {
+            pressureEvents++;
+            eventCooldown = 5;
+        }
+    }
+
+    if (eventCooldown > 0) eventCooldown--;
+
+    previousPressure = p;
+
+    document.getElementById("events").textContent =
+        pressureEvents;
+
+    let average = pressureData.reduce((a,b) => a+b,0)
+                  / pressureData.length;
+
+    let variation = pressureData.length > 1
+        ? Math.max(...pressureData) - Math.min(...pressureData)
+        : 0;
+
+    if (pressureData.length < 5) {
+        document.getElementById("analysis").textContent =
+            "Collecting pressure data...";
+    }
+    else if (variation > 100) {
+        document.getElementById("analysis").textContent =
+            "Noticeable pressure variations detected. " +
+            "Possible movement or position changes.";
+    }
+    else {
+        document.getElementById("analysis").textContent =
+            "Pressure readings are relatively stable in the " +
+            "recent sample window.";
+    }
+}
+
+function drawChart(canvas, data, color) {
+
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width = canvas.clientWidth * 2;
+    const h = canvas.height = 460;
+
+    ctx.clearRect(0,0,w,h);
+
+    if (data.length < 2) return;
+
+    let min = Math.min(...data);
+    let max = Math.max(...data);
+
+    if (min === max) {
+        min -= 1;
+        max += 1;
+    }
+
+    let range = max - min;
+
+    // Grid
+    ctx.strokeStyle = "#eeeaf0";
+    ctx.lineWidth = 1;
+
+    for(let i=0;i<5;i++) {
+        let y = i * h/4;
+        ctx.beginPath();
+        ctx.moveTo(30,y);
+        ctx.lineTo(w-10,y);
+        ctx.stroke();
+    }
+
+    // Pressure / temperature line
+    ctx.beginPath();
+
+    data.forEach((v,i) => {
+        let x = 30 + i * (w-50)/(data.length-1);
+        let y = h-25 - ((v-min)/range)*(h-55);
+
+        if(i===0) ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+    });
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 5;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+
+    // Mark sudden changes in pressure
+    if(canvas === pressureCanvas) {
+
+        for(let i=1;i<data.length;i++) {
+
+            if(Math.abs(data[i]-data[i-1]) > 100) {
+
+                let x = 30 + i*(w-50)/(data.length-1);
+                let y = h-25 - ((data[i]-min)/range)*(h-55);
+
+                ctx.beginPath();
+                ctx.arc(x,y,8,0,Math.PI*2);
+                ctx.fillStyle = "#e88b9b";
+                ctx.fill();
+            }
+        }
+    }
+}
+
+// ESP32 serial connection
+async function connectESP() {
+
+    if(!("serial" in navigator)) {
+        alert("Please use Chrome or Edge on a supported computer.");
+        return;
+    }
+
+    try {
+        port = await navigator.serial.requestPort();
+        await port.open({baudRate:115200});
+
+        document.getElementById("status").textContent =
+            "● ESP32 connected";
+
+        const decoder = new TextDecoderStream();
+        port.readable.pipeTo(decoder.writable);
+        reader = decoder.readable.getReader();
+
+        let buffer = "";
+
+        while(true) {
+
+            const {value,done} = await reader.read();
+
+            if(done) break;
+            if(!value) continue;
+
+            buffer += value;
+
+            let lines = buffer.split("\n");
+            buffer = lines.pop();
+
+            for(let line of lines) {
+                try {
+                    let data = JSON.parse(line.trim());
+                    updateValues(data);
+                }
+                catch(e) {
+                    console.log("Invalid data:",line);
+                }
+            }
+        }
+
+    }
+    catch(error) {
+        document.getElementById("status").textContent =
+            "Connection error: " + error.message;
+    }
+}
+
+// Demonstration mode
+function startDemo() {
+
+    stopReading();
+
+    document.getElementById("status").textContent =
+        "● DEMO MODE – Simulated readings";
+
+    let count = 0;
+
+    demoTimer = setInterval(() => {
+
+        count++;
+
+        let heartRate = 72 + Math.round(Math.random()*8);
+        let oxygen = 96 + Math.round(Math.random()*3);
+        let temperature = 27 + Math.random()*2;
+
+        // Create stable and disrupted pressure patterns
+        let pressure = 500 + Math.round(Math.random()*20);
+
+        if(count % 9 === 0) pressure += 180;
+        if(count % 15 === 0) pressure -= 140;
+
+        updateValues({
+            heartRate:heartRate,
+            spo2:oxygen,
+            temperature:Number(temperature.toFixed(1)),
+            pressure:pressure
+        });
+
+    },1000);
+}
+
+function stopReading() {
+
+    clearInterval(demoTimer);
+
+    document.getElementById("status").textContent =
+        "● Reading stopped";
+}
+
+</script>
+
+</body>
+</html>

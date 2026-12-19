@@ -54,6 +54,7 @@ The system acquires heart rate, SpO₂, cranial pressure variations, and micro-c
     *   `OneWire` & `DallasTemperature` (For DS18B20)
 
 ## 📂 Project Structure
+```text
 
 Remote-Health-Monitoring-Pillow/
 │
@@ -122,4 +123,4 @@ The prototype successfully demonstrates:
 
 ## 📝 License
 This project is submitted for academic purposes at CMR Institute of Technology.
-```text
+

@@ -69,6 +69,7 @@ Remote-Health-Monitoring-Pillow/
 │   └── smart-pillow-system-architecture.jpg
 │
 └── README.md           # Project Overview
+```
 
 ## 🚀 How It Works
 

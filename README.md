@@ -55,7 +55,7 @@ The system acquires heart rate, SpO₂, cranial pressure variations, and micro-c
 
 ## 📂 Project Structure
 ```text
-Remote-Health-Monitoring-Pillow/
+smart-pillow-health-monitor/
 │
 ├── src/                 # Source Code
 │   ├── dashboard.html   # Full Mini-Project Technical Report

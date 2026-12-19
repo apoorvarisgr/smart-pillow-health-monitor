@@ -61,8 +61,8 @@ Remote-Health-Monitoring-Pillow/
 │   └── firmware.cpp    # ESP32 Embedded C++ Code
 │
 ├── docs/               # Documentation
-│   ├── Remote_Health_Monitoring_Pillow_Report.pdf      # Full Mini-Project Technical Report
-│   └── Smart_Pillow_Mini_Project_Presentation.pptx # Project Presentation Slides
+│   ├── Remote_Health_Monitoring_Pillow_Report.pdf       # Full Mini-Project Technical Report
+│   └── Smart_Pillow_Mini_Project_Presentation.pptx      # Project Presentation Slides
 │
 ├── assets/             # Media Files
 │   └── smart-pillow-system-architecture.jpg

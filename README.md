@@ -100,14 +100,15 @@ Prerequisites
 *   View live Heart Rate, SpO₂, Pressure, and Temperature graphs.
 
 (Note: The dashboard also includes a "Start Demo" mode for simulation without hardware.)
-📊 Results & Discussion
+
+## 📊 Results & Discussion
 The prototype successfully demonstrates:
 
 *   Synchronized readings on OLED and Browser Dashboard.
 *   Example readings observed: Heart Rate: 72 BPM, SpO₂: 98%, Temp: 26°C.
 *   Pressure-change detection indicating movement or repositioning.
 
-    ⚠️ Disclaimer: This system is an educational prototype and not a medical diagnostic device. Readings are for demonstration purposes only and have not been clinically validated.
+⚠️ Disclaimer: This system is an educational prototype and not a medical diagnostic device. Readings are for demonstration purposes only and have not been clinically validated.
 
 ## 🔮 Future Work
 

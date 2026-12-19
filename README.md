@@ -57,17 +57,18 @@ The system acquires heart rate, SpO₂, cranial pressure variations, and micro-c
 ```text
 Remote-Health-Monitoring-Pillow/
 │
-├── src/                # Source Code
-│   └── firmware.cpp    # ESP32 Embedded C++ Code
+├── src/                 # Source Code
+│   ├── dashboard.html   # Full Mini-Project Technical Report
+│   └── firmware.cpp     # ESP32 Embedded C++ Code
 │
-├── docs/               # Documentation
+├── docs/                # Documentation
 │   ├── Remote_Health_Monitoring_Pillow_Report.pdf       # Full Mini-Project Technical Report
 │   └── Smart_Pillow_Mini_Project_Presentation.pptx      # Project Presentation Slides
 │
-├── assets/             # Media Files
+├── assets/              # Media Files
 │   └── smart-pillow-system-architecture.jpg
 │
-└── README.md           # Project Overview
+└── README.md            # Project Overview
 ```
 
 ## 🚀 How It Works

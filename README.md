@@ -80,46 +80,46 @@ Remote-Health-Monitoring-Pillow/
 ## ⚙️ Installation & Usage
 Prerequisites
 
-    Arduino IDE installed with ESP32 board support.
-    A modern browser supporting the Web Serial API (e.g., Chrome, Edge).
-    USB Cable to connect ESP32 to PC.
+*   Arduino IDE installed with ESP32 board support.
+*   A modern browser supporting the Web Serial API (e.g., Chrome, Edge).
+*   USB Cable to connect ESP32 to PC.
 
 ## Running the Firmware
 
-    Open src/firmware.cpp in Arduino IDE.
-    Select Board: ESP32 Dev Module.
-    Upload the code to your ESP32.
-    Open the Serial Monitor to verify data output.
+*   Open src/firmware.cpp in Arduino IDE.
+*   Select Board: ESP32 Dev Module.
+*   Upload the code to your ESP32.
+*   Open the Serial Monitor to verify data output.
 
 ## Running the Dashboard
 
-    Open src/dashboard.html in your browser.
-    Click "Connect ESP32".
-    Select the COM port associated with your ESP32.
-    View live Heart Rate, SpO₂, Pressure, and Temperature graphs.
+*   Open src/dashboard.html in your browser.
+*   Click "Connect ESP32".
+*   Select the COM port associated with your ESP32.
+*   View live Heart Rate, SpO₂, Pressure, and Temperature graphs.
 
 (Note: The dashboard also includes a "Start Demo" mode for simulation without hardware.)
 📊 Results & Discussion
 The prototype successfully demonstrates:
 
-    Synchronized readings on OLED and Browser Dashboard.
-    Example readings observed: Heart Rate: 72 BPM, SpO₂: 98%, Temp: 26°C.
-    Pressure-change detection indicating movement or repositioning.
+*   Synchronized readings on OLED and Browser Dashboard.
+*   Example readings observed: Heart Rate: 72 BPM, SpO₂: 98%, Temp: 26°C.
+*   Pressure-change detection indicating movement or repositioning.
 
     ⚠️ Disclaimer: This system is an educational prototype and not a medical diagnostic device. Readings are for demonstration purposes only and have not been clinically validated.
 
 ## 🔮 Future Work
 
-    Implementing a true multi-sensor pressure array for spatial mapping.
-    Resolving sensor inconsistencies (DHT11 vs DS18B20) for final production.
-    Adding cloud synchronization for remote access.
-    Moving from breadboard wiring to a compact PCB design.
+*   Implementing a true multi-sensor pressure array for spatial mapping.
+*   Resolving sensor inconsistencies (DHT11 vs DS18B20) for final production.
+*   Adding cloud synchronization for remote access.
+*   Moving from breadboard wiring to a compact PCB design.
 
 ## 📄 References
 
-    Remote Health Monitoring Pillow, Mini Project Technical Report, CMRIT.
-    MAX30102/MAX30105 sensor library documentation.
-    ESP32 Web Serial API documentation.
+*   Remote Health Monitoring Pillow, Mini Project Technical Report, CMRIT.
+*   MAX30102/MAX30105 sensor library documentation.
+*   ESP32 Web Serial API documentation.
 
 ## 📝 License
 This project is submitted for academic purposes at CMR Institute of Technology.
